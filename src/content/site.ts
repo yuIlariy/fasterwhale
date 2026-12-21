@@ -134,7 +134,7 @@ export const site = {
 
   final: {
     title: { lead: "Let's build", accent: "something." },
-    lead: "Open to collabs on Telegram tooling, Android builds and ads management. Choose Telegram or email on the contact page.",
+    lead: "Have a project in mind? Bring the idea or rough draft — we’ll shape the next step together.",
     // your sign-up page
     button: { label: "View contact options", href: hrefs.contact },
     note: "Usually replies within a day",
