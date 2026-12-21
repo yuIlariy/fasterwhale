@@ -1,4 +1,4 @@
-import { Check, FileText, LoaderCircle, Telescope } from "lucide-react"
+import { ArrowUpRight, ChevronDown, FileText, Telescope } from "lucide-react"
 
 import { fill } from "@/lib/fill"
 import { cn } from "@/lib/utils"
@@ -12,13 +12,10 @@ export type FeaturesContent = {
   title: string
   lead: string
   research: TileText & {
-    /** the list's label, the "reading" chip, and what screen readers hear on each row's icon */
     label: string
     status: string
-    reading: string
-    kept: string
-    rows: { title: string; where: string; reading?: boolean }[]
-    footer: { read: string; kept: string }
+    rows: { title: string; where: string; description: string; href: string; linkLabel: string }[]
+    footer: { count: string; note: string }
   }
   sources: TileText & {
     /** what screen readers hear on each number; {n} and {title} are filled in */
@@ -38,26 +35,42 @@ function ResearchArt({ r }: { r: FeaturesContent["research"] }) {
       <p className="mb-3 flex items-center justify-between">
         <span className="font-mono text-[11px] tracking-[0.14em] text-ink-3 uppercase">{r.label}</span>
         <span className="inline-flex items-center gap-1.5 rounded-full bg-brand-soft px-2.5 py-1 text-[11.5px] text-brand-ink">
-          <Telescope className="size-3.5" strokeWidth={1.75} /> {r.status}
+          <Telescope className="size-3.5" strokeWidth={1.75} aria-hidden="true" /> {r.status}
         </span>
       </p>
-      <ul className="grid gap-2 [mask-image:linear-gradient(to_bottom,black_70%,transparent)]">
+      <ul className="grid gap-2">
         {r.rows.map((row) => (
-          <li key={row.title} className="flex min-w-0 items-center gap-3 rounded-xl bg-paper/60 px-3.5 py-2.5">
-            <FileText className="size-4 shrink-0 text-ink-3" strokeWidth={1.75} />
-            <span className="min-w-0 flex-1 truncate text-[13.5px] text-ink">{row.title}</span>
-            <span className="num hidden text-[11.5px] text-ink-3 sm:block">{row.where}</span>
-            {row.reading ? (
-              <LoaderCircle className="size-4 text-brand motion-safe:animate-spin" strokeWidth={1.75} aria-label={r.reading} />
-            ) : (
-              <Check className="size-4 text-positive" strokeWidth={2} aria-label={r.kept} />
-            )}
+          <li key={row.title}>
+            <details className="group rounded-xl bg-paper/60 open:bg-white/[0.04]">
+              <summary className="flex min-h-11 w-full cursor-pointer list-none items-center gap-3 rounded-xl px-3.5 py-2.5 text-left focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none [&::-webkit-details-marker]:hidden">
+                <FileText className="size-4 shrink-0 text-ink-3" strokeWidth={1.75} aria-hidden="true" />
+                <span className="min-w-0 flex-1 text-[13.5px] leading-5 break-words text-ink">{row.title}</span>
+                <span className="num hidden text-[11.5px] text-ink-3 sm:block">{row.where}</span>
+                <ChevronDown
+                  className="size-4 shrink-0 text-ink-3 transition-transform duration-300 group-open:rotate-180 motion-reduce:transition-none"
+                  strokeWidth={1.75}
+                  aria-hidden="true"
+                />
+              </summary>
+              <div className="px-3.5 pb-3.5">
+                <p className="text-[13px] leading-5 text-ink-2">{row.description}</p>
+                <a
+                  href={row.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="mt-1 inline-flex min-h-11 items-center gap-1.5 rounded-md text-[13px] font-medium text-brand-ink transition-colors hover:text-ink focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
+                >
+                  {row.linkLabel}
+                  <ArrowUpRight className="size-3.5" strokeWidth={1.75} aria-hidden="true" />
+                </a>
+              </div>
+            </details>
           </li>
         ))}
       </ul>
       <p className="num mt-3 flex gap-3 text-[12px] text-ink-3">
-        <span>{r.footer.read}</span>
-        <span className="text-brand-ink">{r.footer.kept}</span>
+        <span>{r.footer.count}</span>
+        <span className="text-brand-ink">{r.footer.note}</span>
       </p>
     </div>
   )
@@ -184,7 +197,7 @@ export function Features({ label, title, lead, research, sources, schedule, priv
       <div className="container-x relative py-16 max-md:py-12 md:py-24">
         <SectionHead label={label} title={title} lead={lead} />
         <div className="mt-12 grid gap-5 max-md:mt-8 max-md:gap-3 md:mt-16 lg:grid-cols-12">
-          <Tile {...research} className="lg:col-span-7" bleed>
+          <Tile {...research} className="lg:col-span-7">
             <ResearchArt r={research} />
           </Tile>
           <Tile {...sources} className="lg:col-span-5">

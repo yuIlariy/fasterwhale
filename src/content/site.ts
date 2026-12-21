@@ -3,13 +3,13 @@
 
 export const site = {
   name: "FasterWhale",
-  legalName: "Ilariy",
+  legalName: "NAm",
   // your address: set NEXT_PUBLIC_SITE_URL (see .env.example), or change the fallback here
   url: process.env.NEXT_PUBLIC_SITE_URL || "https://fasterwhale.com",
   email: "dev@fasterwhale.com",
   tagline: "AOSP builds, Telegram tooling & open source",
   description:
-    "Ilariy builds AOSP ROMs for Redmi 12C and POCO C55, async Telegram frameworks like vekgram, and full-stack file bots. Open-source code, shipped from the night shift.",
+    "NAm builds AOSP ROMs for Redmi 12C and POCO C55, async Telegram frameworks like vekgram, and full-stack file bots. Open-source code, shipped from the night shift.",
 
   header: {
     // section links, shown from 768 px; "/#id" scrolls on the home page and leads home from the 404
@@ -28,9 +28,9 @@ export const site = {
     // phones show the tagline above the title
     tagline: "AOSP builds, Telegram tooling & open source",
     title: { lead: "Code, builds", accent: "& bots." },
-    lead: "I'm Ilariy. I build AOSP ROMs for Redmi 12C and POCO C55, async Telegram frameworks like vekgram, and full-stack file bots — open source, shipped from the night shift.",
+    lead: "I'm NAm. I build AOSP ROMs for Redmi 12C and POCO C55, async Telegram frameworks like vekgram, and full-stack file bots — open source, shipped from the night shift.",
     // phones show this shorter lead under the title
-    leadShort: "AOSP ROMs, Telegram frameworks and bots. Open source, by Ilariy.",
+    leadShort: "AOSP ROMs, Telegram frameworks and bots. Open source, by NAm.",
     primary: { label: "See projects", href: "#projects" },
     secondary: { label: "Get in touch", href: "mailto:dev@fasterwhale.com" },
   },
@@ -45,15 +45,30 @@ export const site = {
       text: "The repos that get the most commits.",
       label: "Repositories",
       status: "Always building",
-      reading: "active",
-      kept: "maintained",
       rows: [
-        { title: "vekgram — async Telegram MTProto framework", where: "Python" },
-        { title: "Infinity X — Android 17 for Redmi 12C", where: "AOSP" },
-        { title: "AxionOS — Android 16 for POCO C55", where: "AOSP", reading: true },
-        { title: "Digital Renamer — Telegram file renamer bot", where: "Python" },
+        {
+          title: "vekgram — async Telegram MTProto framework",
+          where: "Python",
+          description: "Async Telegram MTProto framework for Python, designed as a drop-in Pyrogram replacement.",
+          href: "https://github.com/yuIlariy/vekgram",
+          linkLabel: "View vekgram on GitHub",
+        },
+        {
+          title: "Infinity X — Android 17 for Redmi 12C",
+          where: "AOSP",
+          description: "Unofficial Infinity X Android 17 ROM for Redmi 12C (earth).",
+          href: "https://github.com/yuIlariy/infinity-x-earth",
+          linkLabel: "View Infinity X on GitHub",
+        },
+        {
+          title: "AxionOS — Android 16 for POCO C55",
+          where: "AOSP",
+          description: "Unofficial AxionOS Android 16 builds for Redmi 12C and POCO C55 (earth).",
+          href: "https://github.com/yuIlariy/AxionOS-earth",
+          linkLabel: "View AxionOS on GitHub",
+        },
       ],
-      footer: { read: "30+ repos", kept: "open source" },
+      footer: { count: "30+ repos", note: "open source" },
     },
     sources: {
       eyebrow: "Stack",
@@ -68,7 +83,7 @@ export const site = {
         { text: "." },
       ],
       sources: [
-        { n: 1, title: "vekgram, renamer bots, file bots", where: "Python · MTProto / aiogram" },
+        { n: 1, title: "vekgram, file bots", where: "Python · MTProto / aiogram" },
         { n: 2, title: "swiftcrypto", where: "Rust · PyO3" },
         { n: 3, title: "This site", where: "TypeScript · Next.js / React" },
       ],
@@ -117,7 +132,6 @@ export const site = {
           { label: "vekgram", href: "https://github.com/yuIlariy/vekgram" },
           { label: "Infinity X", href: "https://github.com/yuIlariy/infinity-x-earth" },
           { label: "AxionOS", href: "https://github.com/yuIlariy/AxionOS-earth" },
-          { label: "Digital Renamer", href: "https://github.com/yuIlariy/Digital-Renamer-Bot" },
         ],
       },
       {
@@ -132,7 +146,6 @@ export const site = {
       {
         title: "More",
         links: [
-          { label: "vekgramgen", href: "https://github.com/yuIlariy/vekgramgen" },
           { label: "swiftcrypto", href: "https://github.com/yuIlariy/swiftcrypto" },
           { label: "All repositories", href: "https://github.com/yuIlariy?tab=repositories" },
         ],
