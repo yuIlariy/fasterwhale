@@ -1,6 +1,7 @@
 import { ArrowUpRight, ChevronDown, Send, Telescope } from "lucide-react"
 
 import { fill } from "@/lib/fill"
+import { anchors } from "@/lib/routes"
 import { cn } from "@/lib/utils"
 import { Cite } from "./cite"
 import { SectionHead } from "./section-head"
@@ -272,7 +273,7 @@ function GitHubCard({ github }: { github: NonNullable<FeaturesContent["github"]>
  *  Phones stack the tiles one under another. */
 export function Features({ label, title, lead, research, sources, schedule, privacy, languages, bots, github }: FeaturesContent) {
   return (
-    <section id="projects" className="relative">
+    <section id={anchors.projects} className="relative">
       <div className="container-x relative py-16 max-md:py-12 md:py-24">
         <SectionHead label={label} title={title} lead={lead} />
         <div className="mt-12 grid gap-5 max-md:mt-8 max-md:gap-3 md:mt-16 lg:grid-cols-12">

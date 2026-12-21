@@ -1,6 +1,7 @@
 import { ArrowRight } from "lucide-react"
 
 import { buttonVariants } from "@/components/ui/button"
+import { anchors } from "@/lib/routes"
 import { cn } from "@/lib/utils"
 import { NightSky } from "./night-sky"
 
@@ -17,7 +18,7 @@ export type FinalCtaContent = {
 /** The closing call to action: a large serif title with an accent word, one button, stars and soft light. */
 export function FinalCta({ title, lead, button, note }: FinalCtaContent) {
   return (
-    <section id="contact" className="relative overflow-hidden">
+    <section id={anchors.contact} className="relative overflow-hidden">
       <NightSky className="absolute inset-0 [mask-image:linear-gradient(to_bottom,transparent,black_25%,black_60%,transparent)]" count={90} seed={41} />
       <div aria-hidden="true" className="glow-center absolute inset-0" />
       <div className="container-x relative pt-16 pb-28 text-center max-md:pt-12 max-md:pb-20 md:pt-24 md:pb-36">
