@@ -1,0 +1,17 @@
+/* From shadcn/ui 4.21.4 (the shadcn/tailwind.css export), MIT: see THIRD_PARTY_NOTICES.md.
+   Kept in the project so the CLI does not have to be installed to build the site. Trimmed to the two
+   variants the tooltip uses; copy more from that file when you add components that need them. */
+
+@custom-variant data-open {
+  &:where([data-state="open"]),
+  &:where([data-open]:not([data-open="false"])) {
+    @slot;
+  }
+}
+
+@custom-variant data-closed {
+  &:where([data-state="closed"]),
+  &:where([data-closed]:not([data-closed="false"])) {
+    @slot;
+  }
+}

@@ -1,0 +1,160 @@
+// Every word on the page lives here: rename the product, rewrite the copy, point the buttons at your pages.
+// Components never hold words of their own; app/page.tsx hands each section its part of this file.
+
+export const site = {
+  name: "FasterWhale",
+  legalName: "Ilariy",
+  // your address: set NEXT_PUBLIC_SITE_URL (see .env.example), or change the fallback here
+  url: process.env.NEXT_PUBLIC_SITE_URL || "https://fasterwhale.com",
+  email: "dev@fasterwhale.com",
+  tagline: "AOSP builds, Telegram tooling & open source",
+  description:
+    "Ilariy builds AOSP ROMs for Redmi 12C and POCO C55, async Telegram frameworks like vekgram, and full-stack file bots. Open-source code, shipped from the night shift.",
+
+  header: {
+    // section links, shown from 768 px; "/#id" scrolls on the home page and leads home from the 404
+    nav: [
+      { label: "Projects", href: "/#projects" },
+      { label: "Contact", href: "/#contact" },
+    ],
+    // a quiet link left of the button; unused on this site
+    link: null as { label: string; href: string } | null,
+    // the one button in the header; point it at your sign-up page
+    cta: { label: "Get in touch", short: "Contact", href: "mailto:dev@fasterwhale.com" },
+    backToTop: "{name}, back to top",
+  },
+
+  hero: {
+    // phones show the tagline above the title
+    tagline: "AOSP builds, Telegram tooling & open source",
+    title: { lead: "Code, builds", accent: "& bots." },
+    lead: "I'm Ilariy. I build AOSP ROMs for Redmi 12C and POCO C55, async Telegram frameworks like vekgram, and full-stack file bots — open source, shipped from the night shift.",
+    // phones show this shorter lead under the title
+    leadShort: "AOSP ROMs, Telegram frameworks and bots. Open source, by Ilariy.",
+    primary: { label: "See projects", href: "#projects" },
+    secondary: { label: "Get in touch", href: "mailto:dev@fasterwhale.com" },
+  },
+
+  features: {
+    label: "Projects",
+    title: "What I build after dark.",
+    lead: "ROMs, frameworks and bots — each one open source, each one maintained.",
+    research: {
+      eyebrow: "Projects",
+      title: "Currently shipping",
+      text: "The repos that get the most commits.",
+      label: "Repositories",
+      status: "Always building",
+      reading: "active",
+      kept: "maintained",
+      rows: [
+        { title: "vekgram — async Telegram MTProto framework", where: "Python" },
+        { title: "Infinity X — Android 17 for Redmi 12C", where: "AOSP" },
+        { title: "AxionOS — Android 16 for POCO C55", where: "AOSP", reading: true },
+        { title: "WZML-X — torrent & link leech bot", where: "Python" },
+      ],
+      footer: { read: "30+ repos", kept: "open source" },
+    },
+    sources: {
+      eyebrow: "Stack",
+      title: "Tools of the trade",
+      text: "Tap a number to see what each one powers.",
+      // read by screen readers on each number; {n} and {title} are filled in
+      cite: "Source {n}: {title}",
+      parts: [
+        { text: "Telegram tooling in Python", cite: 1 },
+        { text: ", high-performance crypto in Rust", cite: 2 },
+        { text: ", and frontends in TypeScript", cite: 3 },
+        { text: "." },
+      ],
+      sources: [
+        { n: 1, title: "vekgram, WZML-X, file bots", where: "Python · MTProto / aiogram" },
+        { n: 2, title: "WarpCrypto, swiftcrypto", where: "Rust · PyO3" },
+        { n: 3, title: "This site, ServerBee dashboard", where: "TypeScript · Next.js / React" },
+      ],
+    },
+    // three facts, each shown with the piece of the product that proves it
+    schedule: {
+      title: "Night shift",
+      text: "Most commits land while the world sleeps.",
+      days: ["M", "T", "W", "T", "F", "S", "S"],
+      on: [0, 1, 2, 3, 4, 5, 6],
+      at: "23:00",
+    },
+    privacy: {
+      title: "Open by default",
+      text: "Every project is public. No closed doors.",
+      setting: "Keep repos private",
+    },
+    languages: {
+      title: "Fluent in stack",
+      text: "The languages that pay the bills.",
+      codes: ["PY", "RS", "TS", "KT", "JS"],
+      more: "+sh",
+    },
+  },
+
+  final: {
+    title: { lead: "Let's build", accent: "something." },
+    lead: "Open to collabs on Telegram tooling and Android builds. The fastest way to reach me is Telegram or email.",
+    // your sign-up page
+    button: { label: "dev@fasterwhale.com", href: "mailto:dev@fasterwhale.com" },
+    note: "Usually replies within a day",
+  },
+
+  // a line above the footer; unused on this site
+  note: null as { text: string; link: { label: string; href: string } } | null,
+
+  footer: {
+    // the year in the © line; change it each January
+    year: 2026,
+    status: "All systems shipping",
+    nav: "Footer",
+    columns: [
+      {
+        title: "Projects",
+        links: [
+          { label: "vekgram", href: "https://github.com/yuIlariy/vekgram" },
+          { label: "Infinity X", href: "https://github.com/yuIlariy/infinity-x-earth" },
+          { label: "AxionOS", href: "https://github.com/yuIlariy/AxionOS-earth" },
+          { label: "WZML-X", href: "https://github.com/yuIlariy/WZML-X" },
+        ],
+      },
+      {
+        title: "Elsewhere",
+        links: [
+          { label: "GitHub", href: "https://github.com/yuIlariy" },
+          { label: "Telegram", href: "https://t.me/xspes" },
+          { label: "TikTok", href: "https://tiktok.com/@zeddilya" },
+          { label: "Email", href: "mailto:dev@fasterwhale.com" },
+        ],
+      },
+      {
+        title: "More",
+        links: [
+          { label: "ServerBee", href: "https://github.com/yuIlariy/ServerBee" },
+          { label: "WarpCrypto", href: "https://github.com/yuIlariy/WarpCrypto" },
+          { label: "swiftcrypto", href: "https://github.com/yuIlariy/swiftcrypto" },
+          { label: "All repositories", href: "https://github.com/yuIlariy?tab=repositories" },
+        ],
+      },
+    ],
+    // a small credit in the bottom line; the MIT license doesn't require it, set it to null to remove it
+    credit: { label: "Made with Midnight Lite", href: "https://github.com/vilqor/midnight-lite" } as { label: string; href: string } | null,
+  },
+
+  // the page shown for a link that leads nowhere
+  notFound: {
+    label: "404",
+    title: { lead: "This page drifted", accent: "out to sea." },
+    lead: "It may have moved, or it never existed. Head back to shore.",
+    home: "Back to shore",
+  },
+
+  ui: {
+    skip: "Skip to content",
+    notFound: "Page not found",
+  },
+}
+
+export type Site = typeof site

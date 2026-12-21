@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <!-- FasterWhale: a whale fluke over the night sky, with the page's star above its right shoulder -->
+  <rect width="32" height="32" rx="8" fill="#0b1020"/>
+  <path fill="#ece9e1" d="M16 13.5 C 13 9.5, 8 7.5, 4.5 9.5 C 5.5 13.5, 9 16.5, 13 17.5 C 14 19.5, 15 22.5, 16 25.5 C 17 22.5, 18 19.5, 19 17.5 C 23 16.5, 26.5 13.5, 27.5 9.5 C 24 7.5, 19 9.5, 16 13.5 Z"/>
+  <path fill="#d9b77e" transform="translate(25.6 6.4) scale(0.62)" d="M0 -6Q0 0 6 0Q0 0 0 6Q0 0 -6 0Q0 0 -6 0Z"/>
+</svg>
