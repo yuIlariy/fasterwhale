@@ -15,12 +15,12 @@ export const site = {
     // section links, shown from 768 px; "/#id" scrolls on the home page and leads home from the 404
     nav: [
       { label: "Projects", href: "/#projects" },
-      { label: "Contact", href: "/#contact" },
+      { label: "Contact", href: "/contact" },
     ],
     // a quiet link left of the button; unused on this site
     link: null as { label: string; href: string } | null,
     // the one button in the header; point it at your sign-up page
-    cta: { label: "Get in touch", short: "Contact", href: "mailto:dev@fasterwhale.com" },
+    cta: { label: "Get in touch", short: "Contact", href: "/contact" },
     backToTop: "{name}, back to top",
   },
 
@@ -32,7 +32,7 @@ export const site = {
     // phones show this shorter lead under the title
     leadShort: "AOSP ROMs, Telegram frameworks and bots. Open source, by NAm.",
     primary: { label: "See projects", href: "#projects" },
-    secondary: { label: "Get in touch", href: "mailto:dev@fasterwhale.com" },
+    secondary: { label: "Get in touch", href: "/contact" },
   },
 
   features: {
@@ -111,10 +111,35 @@ export const site = {
 
   final: {
     title: { lead: "Let's build", accent: "something." },
-    lead: "Open to collabs on Telegram tooling and Android builds. The fastest way to reach me is Telegram or email.",
+    lead: "Open to collabs on Telegram tooling and Android builds. Choose Telegram or email on the contact page.",
     // your sign-up page
-    button: { label: "dev@fasterwhale.com", href: "mailto:dev@fasterwhale.com" },
+    button: { label: "View contact options", href: "/contact" },
     note: "Usually replies within a day",
+  },
+
+  contact: {
+    label: "Contact",
+    title: { lead: "Choose a way to", accent: "reach me." },
+    lead: "Telegram for quick chats, email for detailed messages.",
+    channels: [
+      {
+        id: "telegram",
+        label: "Telegram",
+        value: "@xspes",
+        description: "Quick chats, collabs and Telegram tooling.",
+        href: "https://t.me/xspes",
+        newTab: true,
+      },
+      {
+        id: "email",
+        label: "Email",
+        value: "dev@fasterwhale.com",
+        description: "Detailed proposals, files and longer messages.",
+        href: "mailto:dev@fasterwhale.com",
+        newTab: false,
+      },
+    ],
+    back: "Back to the start",
   },
 
   // a line above the footer; unused on this site
