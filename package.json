@@ -2,7 +2,7 @@
   "name": "fasterwhale",
   "version": "1.0.0",
   "private": true,
-  "description": "FasterWhale — NAm's personal site: AOSP builds, Telegram tooling and open-source projects. Built on Midnight Lite.",
+  "description": "FasterWhale — NAm's personal site: AOSP builds, Telegram tooling, open-source projects and ads management. Built on Midnight Lite.",
   "license": "MIT",
   "author": "NAm (yuIlariy)",
   "homepage": "https://fasterwhale.com",

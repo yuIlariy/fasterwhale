@@ -7,9 +7,9 @@ export const site = {
   // your address: set NEXT_PUBLIC_SITE_URL (see .env.example), or change the fallback here
   url: process.env.NEXT_PUBLIC_SITE_URL || "https://fasterwhale.com",
   email: "dev@fasterwhale.com",
-  tagline: "AOSP builds, Telegram tooling & open source",
+  tagline: "AOSP, Telegram, open source & ads management",
   description:
-    "NAm builds AOSP ROMs for Redmi 12C and POCO C55, async Telegram frameworks like vekgram, and full-stack file bots. Open-source code, shipped from the night shift.",
+    "NAm builds AOSP ROMs for Redmi 12C and POCO C55, async Telegram frameworks like vekgram, and full-stack file bots. Services also include ads management. Open-source code, shipped from the night shift.",
 
   header: {
     // section links, shown from 768 px; "/#id" scrolls on the home page and leads home from the 404
@@ -26,11 +26,11 @@ export const site = {
 
   hero: {
     // phones show the tagline above the title
-    tagline: "AOSP builds, Telegram tooling & open source",
+    tagline: "AOSP, Telegram, open source & ads management",
     title: { lead: "Code, builds", accent: "& bots." },
-    lead: "I'm NAm. I build AOSP ROMs for Redmi 12C and POCO C55, async Telegram frameworks like vekgram, and full-stack file bots — open source, shipped from the night shift.",
+    lead: "I'm NAm. I build AOSP ROMs for Redmi 12C and POCO C55, async Telegram frameworks like vekgram, and full-stack file bots — open source, shipped from the night shift. I also manage ad campaigns.",
     // phones show this shorter lead under the title
-    leadShort: "AOSP ROMs, Telegram frameworks and bots. Open source, by NAm.",
+    leadShort: "AOSP ROMs, Telegram frameworks, bots and ads management. Open source, by NAm.",
     primary: { label: "See projects", href: "#projects" },
     secondary: { label: "Get in touch", href: "/contact" },
   },
@@ -111,7 +111,7 @@ export const site = {
 
   final: {
     title: { lead: "Let's build", accent: "something." },
-    lead: "Open to collabs on Telegram tooling and Android builds. Choose Telegram or email on the contact page.",
+    lead: "Open to collabs on Telegram tooling, Android builds and ads management. Choose Telegram or email on the contact page.",
     // your sign-up page
     button: { label: "View contact options", href: "/contact" },
     note: "Usually replies within a day",
@@ -120,7 +120,7 @@ export const site = {
   contact: {
     label: "Contact",
     title: { lead: "Choose a way to", accent: "reach me." },
-    lead: "Telegram for quick chats, email for detailed messages.",
+    lead: "For development or ads management, choose Telegram or email.",
     channels: [
       {
         id: "telegram",
