@@ -165,6 +165,13 @@ export const site = {
   footer: {
     // the year in the © line; change it each January
     year: 2026,
+    description: "NAm — developer, ROM builder and ads manager.",
+    details: [
+      "AOSP releases for Redmi 12C and POCO C55.",
+      "Telegram frameworks, bots and channel tools.",
+      "Ads management and campaign support.",
+      "Code and releases shared in the open.",
+    ],
     status: "All systems shipping",
     nav: "Footer",
     columns: [

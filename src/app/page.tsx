@@ -21,7 +21,7 @@ export default function Home() {
         <Features {...site.features} />
         <FinalCta title={site.final.title} lead={site.final.lead} note={site.final.note} button={site.final.button} />
       </main>
-      <Footer name={site.name} legalName={site.legalName} description={site.description} email={site.email} {...site.footer} />
+      <Footer name={site.name} legalName={site.legalName} email={site.email} {...site.footer} />
     </>
   )
 }
