@@ -142,9 +142,9 @@ export const site = {
 
   tips: {
     title: "Tip addresses",
-    description: "Optional support for the open-source builds, bots and campaigns.",
+    description: "Optional support for the open-source builds and bots.",
     meta: "USDT + Binance Pay",
-    note: "Choose a network and copy the address. Always confirm the network before sending.",
+    note: "Choose a network and copy the address.",
     copyLabel: "Copy",
     copiedLabel: "Copied",
     copyAriaLabel: "Copy {network} address",
