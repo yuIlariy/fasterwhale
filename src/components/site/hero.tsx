@@ -1,6 +1,7 @@
 import { ArrowRight } from "lucide-react"
 
 import { buttonVariants } from "@/components/ui/button"
+import { anchors } from "@/lib/routes"
 import { cn } from "@/lib/utils"
 import { GuillocheSpiral } from "./guilloche"
 import { NightSky } from "./night-sky"
@@ -23,7 +24,7 @@ export type HeroContent = {
  *  a place for your own product picture. */
 export function Hero({ tagline, title, lead, leadShort, primary, secondary, children }: HeroContent & { children?: React.ReactNode }) {
   return (
-    <section id="top" className="relative overflow-x-clip pt-36 pb-20 max-md:pt-28 max-md:pb-14 md:pt-48 md:pb-32 lg:landscape:flex lg:landscape:min-h-svh lg:landscape:flex-col lg:landscape:justify-center lg:landscape:py-28 [@media(max-height:520px)_and_(max-width:1023px)]:pt-24">
+    <section id={anchors.top} className="relative overflow-x-clip pt-36 pb-20 max-md:pt-28 max-md:pb-14 md:pt-48 md:pb-32 lg:landscape:flex lg:landscape:min-h-svh lg:landscape:flex-col lg:landscape:justify-center lg:landscape:py-28 [@media(max-height:520px)_and_(max-width:1023px)]:pt-24">
       {/* the sky, and one rosette at the left edge, lit on the side that faces the title. On landscape screens from
           1024 px the hero fills the first screen, so the next section's heading never shows half cut at the bottom */}
       <NightSky className="absolute inset-x-0 top-0 h-[1000px] [mask-image:linear-gradient(to_bottom,black_50%,transparent)]" />

@@ -1,5 +1,6 @@
 import { Fraunces, Geist, Geist_Mono } from "next/font/google"
 
+import { LegacyAnchors } from "@/components/legacy-anchors"
 import { siteMetadata } from "@/lib/metadata"
 import "./globals.css"
 
@@ -20,7 +21,10 @@ const fraunces = Fraunces({
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" className={`dark ${geistSans.variable} ${geistMono.variable} ${fraunces.variable}`}>
-      <body className="min-h-dvh">{children}</body>
+      <body className="min-h-dvh">
+        {children}
+        <LegacyAnchors />
+      </body>
     </html>
   )
 }

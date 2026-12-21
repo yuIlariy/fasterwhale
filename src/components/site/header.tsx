@@ -5,12 +5,13 @@ import { useEffect, useMemo, useRef, useState } from "react"
 
 import { buttonVariants } from "@/components/ui/button"
 import { fill } from "@/lib/fill"
+import { hrefs } from "@/lib/routes"
 import { cn } from "@/lib/utils"
 import { Logo } from "./logo"
 
 export type HeaderContent = {
   name: string
-  /** section links, shown from 768 px: "/#product" scrolls on the home page and leads home from other pages */
+  /** section links, shown from 768 px; home anchors scroll and lead home from other pages */
   nav: { label: string; href: string }[]
   /** a quiet text link left of the button, shown from 1024 px, where it fits without moving the links off centre;
    *  `newTab` opens it in a new tab */
@@ -74,7 +75,7 @@ export function Header({ name, nav, link: aside, cta, backToTop }: HeaderContent
           island ? "glass h-14 max-w-[960px] rounded-full bg-surface/85 pr-2 pl-6 max-md:pl-5" : "h-[76px] max-w-[1200px] rounded-none px-3 max-md:h-16 md:px-7",
         )}
       >
-        <Link href="/#top" aria-label={fill(backToTop, { name })} className="justify-self-start rounded-md focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none max-md:inline-flex max-md:min-h-11 max-md:items-center pointer-coarse:inline-flex pointer-coarse:min-h-11 pointer-coarse:items-center">
+        <Link href={hrefs.top} aria-label={fill(backToTop, { name })} className="justify-self-start rounded-md focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none max-md:inline-flex max-md:min-h-11 max-md:items-center pointer-coarse:inline-flex pointer-coarse:min-h-11 pointer-coarse:items-center">
           <Logo name={name} className={cn("transition-[font-size] duration-500 motion-reduce:transition-none", island && "text-[22px]")} />
         </Link>
 

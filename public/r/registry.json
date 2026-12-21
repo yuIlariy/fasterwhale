@@ -459,6 +459,11 @@
           "path": "src/lib/fill.ts",
           "type": "registry:lib",
           "target": "@lib/fill.ts"
+        },
+        {
+          "path": "src/lib/routes.ts",
+          "type": "registry:lib",
+          "target": "@lib/routes.ts"
         }
       ],
       "docs": "The block takes its words as props; the types sit at the top of the file. Name the theme in the same command, for example: npx shadcn@latest add https://midnight-lite.vilqor.com/r/midnight-theme.json https://midnight-lite.vilqor.com/r/midnight-header.json. A theme that only comes in as a dependency adds its colours but keeps your existing --background, --primary and fonts. If the page is not night-blue, run: npx shadcn@latest add https://midnight-lite.vilqor.com/r/midnight-theme.json. Works with the Radix and the Base UI styles of shadcn/ui; React Aria (aria-nova) is not supported yet.\nThe full Midnight template, with seven more sections, forms and analytics: https://templates.vilqor.com/midnight?ref=shadcn"
@@ -492,6 +497,11 @@
           "path": "src/components/site/section-head.tsx",
           "type": "registry:component",
           "target": "@components/midnight/section-head.tsx"
+        },
+        {
+          "path": "src/lib/routes.ts",
+          "type": "registry:lib",
+          "target": "@lib/routes.ts"
         }
       ],
       "docs": "The block takes its words as props; the types sit at the top of the file. Name the theme in the same command, for example: npx shadcn@latest add https://midnight-lite.vilqor.com/r/midnight-theme.json https://midnight-lite.vilqor.com/r/midnight-hero.json. A theme that only comes in as a dependency adds its colours but keeps your existing --background, --primary and fonts. If the page is not night-blue, run: npx shadcn@latest add https://midnight-lite.vilqor.com/r/midnight-theme.json. Works with the Radix and the Base UI styles of shadcn/ui; React Aria (aria-nova) is not supported yet.\nThe full Midnight template, with seven more sections, forms and analytics: https://templates.vilqor.com/midnight?ref=shadcn"
@@ -533,6 +543,11 @@
           "path": "src/lib/fill.ts",
           "type": "registry:lib",
           "target": "@lib/fill.ts"
+        },
+        {
+          "path": "src/lib/routes.ts",
+          "type": "registry:lib",
+          "target": "@lib/routes.ts"
         }
       ],
       "docs": "The block takes its words as props; the types sit at the top of the file. Name the theme in the same command, for example: npx shadcn@latest add https://midnight-lite.vilqor.com/r/midnight-theme.json https://midnight-lite.vilqor.com/r/midnight-features.json. A theme that only comes in as a dependency adds its colours but keeps your existing --background, --primary and fonts. If the page is not night-blue, run: npx shadcn@latest add https://midnight-lite.vilqor.com/r/midnight-theme.json. Works with the Radix and the Base UI styles of shadcn/ui; React Aria (aria-nova) is not supported yet. No TooltipProvider needed: each source badge brings its own.\nThe full Midnight template, with seven more sections, forms and analytics: https://templates.vilqor.com/midnight?ref=shadcn"
@@ -560,6 +575,11 @@
           "path": "src/components/site/final-cta.tsx",
           "type": "registry:component",
           "target": "@components/midnight/final-cta.tsx"
+        },
+        {
+          "path": "src/lib/routes.ts",
+          "type": "registry:lib",
+          "target": "@lib/routes.ts"
         }
       ],
       "docs": "The block takes its words as props; the types sit at the top of the file. Name the theme in the same command, for example: npx shadcn@latest add https://midnight-lite.vilqor.com/r/midnight-theme.json https://midnight-lite.vilqor.com/r/midnight-cta.json. A theme that only comes in as a dependency adds its colours but keeps your existing --background, --primary and fonts. If the page is not night-blue, run: npx shadcn@latest add https://midnight-lite.vilqor.com/r/midnight-theme.json. Works with the Radix and the Base UI styles of shadcn/ui; React Aria (aria-nova) is not supported yet.\nThe full Midnight template, with seven more sections, forms and analytics: https://templates.vilqor.com/midnight?ref=shadcn"

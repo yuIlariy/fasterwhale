@@ -1,6 +1,8 @@
 // Every word on the page lives here: rename the product, rewrite the copy, point the buttons at your pages.
 // Components never hold words of their own; app/page.tsx hands each section its part of this file.
 
+import { hrefs } from "@/lib/routes"
+
 export const site = {
   name: "FasterWhale",
   legalName: "NAm",
@@ -14,13 +16,13 @@ export const site = {
   header: {
     // section links, shown from 768 px; "/#id" scrolls on the home page and leads home from the 404
     nav: [
-      { label: "Projects", href: "/#projects" },
-      { label: "Contact", href: "/contact" },
+      { label: "Projects", href: hrefs.projects },
+      { label: "Contact", href: hrefs.contact },
     ],
     // a quiet link left of the button; unused on this site
     link: null as { label: string; href: string } | null,
     // the one button in the header; point it at your sign-up page
-    cta: { label: "Get in touch", short: "Contact", href: "/contact" },
+    cta: { label: "Get in touch", short: "Contact", href: hrefs.contact },
     backToTop: "{name}, back to top",
   },
 
@@ -31,8 +33,8 @@ export const site = {
     lead: "I'm NAm. I build AOSP ROMs for Redmi 12C and POCO C55, async Telegram frameworks like vekgram, and full-stack file bots — open source, shipped from the night shift. I also manage ad campaigns.",
     // phones show this shorter lead under the title
     leadShort: "AOSP ROMs, Telegram frameworks, bots and ads management. Open source, by NAm.",
-    primary: { label: "See projects", href: "#projects" },
-    secondary: { label: "Get in touch", href: "/contact" },
+    primary: { label: "See projects", href: hrefs.projectsOnHome },
+    secondary: { label: "Get in touch", href: hrefs.contact },
   },
 
   features: {
@@ -128,7 +130,7 @@ export const site = {
     title: { lead: "Let's build", accent: "something." },
     lead: "Open to collabs on Telegram tooling, Android builds and ads management. Choose Telegram or email on the contact page.",
     // your sign-up page
-    button: { label: "View contact options", href: "/contact" },
+    button: { label: "View contact options", href: hrefs.contact },
     note: "Usually replies within a day",
   },
 
