@@ -140,6 +140,26 @@ export const site = {
     note: "Usually replies within a day",
   },
 
+  tips: {
+    title: "Tip addresses",
+    description: "Optional support for the open-source builds, bots and campaigns.",
+    meta: "USDT + Binance Pay",
+    note: "Choose a network and copy the address. Always confirm the network before sending.",
+    copyLabel: "Copy",
+    copiedLabel: "Copied",
+    copyAriaLabel: "Copy {network} address",
+    copiedAriaLabel: "{network} address copied",
+    items: [
+      { id: "bep20", network: "USDT · BEP20", value: "0x3374677728e264dc0e006821dea242c4424766f1" },
+      { id: "trc20", network: "USDT · TRC20", value: "TRUfcJwrPWb3q5wbETJZDQuQY3WZQbKDGg" },
+      { id: "solana", network: "USDT · Solana", value: "9FqqbD8Nmcj7UPLGoPrE5y5pz5m38K6Nd1ivuF7Pd3mU" },
+      { id: "ton", network: "USDT · TON", value: "UQBrZxrqzRngMOKcsY0mbms2A_HXGeNBUsnzR3sBaMp-xeBN" },
+      { id: "ethereum", network: "USDT · Ethereum", value: "0x3374677728e264dc0e006821dea242c4424766f1" },
+      { id: "plasma", network: "USDT · Plasma", value: "0x3374677728e264dc0e006821dea242c4424766f1" },
+      { id: "binance-pay", network: "Binance Pay ID", value: "734131187" },
+    ],
+  },
+
   contact: {
     label: "Contact",
     title: { lead: "Choose a way to", accent: "reach me." },

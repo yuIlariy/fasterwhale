@@ -585,6 +585,36 @@
       "docs": "The block takes its words as props; the types sit at the top of the file. Name the theme in the same command, for example: npx shadcn@latest add https://midnight-lite.vilqor.com/r/midnight-theme.json https://midnight-lite.vilqor.com/r/midnight-cta.json. A theme that only comes in as a dependency adds its colours but keeps your existing --background, --primary and fonts. If the page is not night-blue, run: npx shadcn@latest add https://midnight-lite.vilqor.com/r/midnight-theme.json. Works with the Radix and the Base UI styles of shadcn/ui; React Aria (aria-nova) is not supported yet.\nThe full Midnight template, with seven more sections, forms and analytics: https://templates.vilqor.com/midnight?ref=shadcn"
     },
     {
+      "name": "midnight-tip-card",
+      "type": "registry:block",
+      "title": "Midnight tip card",
+      "description": "A collapsible support card with compact network addresses and copy buttons.",
+      "author": "Vilqor <https://vilqor.com>",
+      "categories": [
+        "cta"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "https://midnight-lite.vilqor.com/r/midnight-theme.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/site/tip-card.tsx",
+          "type": "registry:component",
+          "target": "@components/midnight/tip-card.tsx"
+        },
+        {
+          "path": "src/lib/fill.ts",
+          "type": "registry:lib",
+          "target": "@lib/fill.ts"
+        }
+      ],
+      "docs": "The block takes its words as props; the types sit at the top of the file. Name the theme in the same command, for example: npx shadcn@latest add https://midnight-lite.vilqor.com/r/midnight-theme.json https://midnight-lite.vilqor.com/r/midnight-tip-card.json. Copy buttons use the browser Clipboard API in a secure context. Works with the Radix and the Base UI styles of shadcn/ui; React Aria (aria-nova) is not supported yet.\nThe full Midnight template, with seven more sections, forms and analytics: https://templates.vilqor.com/midnight?ref=shadcn"
+    },
+    {
       "name": "midnight-footer",
       "type": "registry:block",
       "title": "Midnight footer",

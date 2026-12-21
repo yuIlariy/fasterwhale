@@ -3,6 +3,7 @@ import { FinalCta } from "@/components/site/final-cta"
 import { Footer } from "@/components/site/footer"
 import { Header } from "@/components/site/header"
 import { Hero } from "@/components/site/hero"
+import { TipCard } from "@/components/site/tip-card"
 import { site } from "@/content/site"
 import { anchors, hrefs, paths } from "@/lib/routes"
 
@@ -20,6 +21,7 @@ export default function Home() {
         <Hero {...site.hero} />
         <Features {...site.features} />
         <FinalCta title={site.final.title} lead={site.final.lead} note={site.final.note} button={site.final.button} />
+        <TipCard {...site.tips} />
       </main>
       <Footer name={site.name} legalName={site.legalName} email={site.email} {...site.footer} />
     </>
