@@ -107,6 +107,15 @@ export const site = {
       codes: ["PY", "RS", "TS", "KT", "JS"],
       more: "+sh",
     },
+    bots: {
+      title: "Telegram bots",
+      text: "The bots channel and two file-renaming tools.",
+      channel: { label: "Other Bots⚡", handle: "@OtherBs", href: "https://t.me/OtherBs" },
+      links: [
+        { label: "Auto Rename Bot", handle: "@DigitalAutoRenameBot", href: "http://t.me/DigitalAutoRenameBot" },
+        { label: "Files Renamer", handle: "@digitalfilesrenamebot", href: "http://t.me/digitalfilesrenamebot" },
+      ],
+    },
     github: {
       title: "More on GitHub",
       text: "Repositories, releases and open-source work.",
