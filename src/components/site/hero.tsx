@@ -15,6 +15,7 @@ export type HeroContent = {
   lead: string
   /** a shorter lead for phones */
   leadShort: string
+  details?: string[]
   primary: { label: string; href: string }
   secondary: { label: string; href: string }
 }
@@ -22,7 +23,7 @@ export type HeroContent = {
 /** The opening: a serif title with a gold accent line over a night sky and an engraved rosette.
  *  Phones read it like an editorial page, set from the left. `children` sit under the buttons:
  *  a place for your own product picture. */
-export function Hero({ tagline, title, lead, leadShort, primary, secondary, children }: HeroContent & { children?: React.ReactNode }) {
+export function Hero({ tagline, title, lead, leadShort, details, primary, secondary, children }: HeroContent & { children?: React.ReactNode }) {
   return (
     <section id={anchors.top} className="relative overflow-x-clip pt-36 pb-20 max-md:pt-28 max-md:pb-14 md:pt-48 md:pb-32 lg:landscape:flex lg:landscape:min-h-svh lg:landscape:flex-col lg:landscape:justify-center lg:landscape:py-28 [@media(max-height:520px)_and_(max-width:1023px)]:pt-24">
       {/* the sky, and one rosette at the left edge, lit on the side that faces the title. On landscape screens from
@@ -43,10 +44,19 @@ export function Hero({ tagline, title, lead, leadShort, primary, secondary, chil
           {title.lead} <br />
           <em className="glint">{title.accent}</em>
         </h1>
-        <p className="lead mx-auto mt-7 max-w-[720px] text-balance max-md:hidden">{lead}</p>
-        <p className="mt-5 max-w-[330px] text-[16px] leading-[25px] text-ink-2 md:hidden">{leadShort}</p>
+        <p className="mx-auto mt-6 max-w-[620px] text-[14px] leading-6 text-balance text-ink-2 max-md:hidden md:text-[15px]">{lead}</p>
+        <p className="mt-5 max-w-[330px] text-[13px] leading-5 text-ink-2 md:hidden">{leadShort}</p>
+        {details && (
+          <ul className="mx-auto mt-4 grid max-w-[560px] list-disc gap-1 pl-4 text-left text-[12px] leading-5 text-ink-3 marker:text-ink-3 max-md:mx-0 max-md:max-w-[340px]">
+            {details.map((detail) => (
+              <li key={detail} className="pl-1">
+                {detail}
+              </li>
+            ))}
+          </ul>
+        )}
 
-        <div className="mt-10 flex flex-wrap items-center justify-center gap-3 max-md:mt-8 max-md:flex-col max-md:items-start max-md:gap-1.5">
+        <div className="mt-7 flex flex-wrap items-center justify-center gap-3 max-md:mt-6 max-md:flex-col max-md:items-start max-md:gap-1.5">
           <a href={primary.href} className={cn(buttonVariants(), "shine bg-brand text-paper hover:bg-brand/85 h-12 rounded-full px-6 text-[15px] max-md:h-[52px] max-md:w-full max-md:text-[16px]")}>
             {primary.label}
             <ArrowRight className="size-4" strokeWidth={1.75} />

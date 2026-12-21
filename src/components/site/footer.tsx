@@ -15,7 +15,6 @@ export type FooterContent = {
   year: number
   yearSuffix?: string
   description: string
-  details?: string[]
   email: string
   /** the line next to the green dot */
   status: string
@@ -27,22 +26,13 @@ export type FooterContent = {
 }
 
 /** The footer: a short description, link columns that fold on phones, and the name set large, fading into the night. */
-export function Footer({ name, legalName, year, yearSuffix, description, details, email, status, nav, columns, credit }: FooterContent) {
+export function Footer({ name, legalName, year, yearSuffix, description, email, status, nav, columns, credit }: FooterContent) {
   return (
     <footer className="relative overflow-hidden">
       <div className="container-x grid gap-12 pt-16 pb-10 max-md:gap-6 max-md:pt-12 max-md:pb-6 md:grid-cols-12">
         <div className="md:col-span-5">
           <Logo name={name} />
           <p className="mt-4 max-w-[340px] text-[13px] leading-5 text-ink-2">{description}</p>
-          {details && (
-            <ul className="mt-3 grid max-w-[340px] list-disc gap-1 pl-4 text-[12px] leading-5 text-ink-3 marker:text-ink-3">
-              {details.map((detail) => (
-                <li key={detail} className="pl-1">
-                  {detail}
-                </li>
-              ))}
-            </ul>
-          )}
           <p className="mt-5 inline-flex items-center gap-2 text-[12px] text-ink-2">
             <span className="size-2 rounded-full bg-positive" aria-hidden="true" />
             {status}
