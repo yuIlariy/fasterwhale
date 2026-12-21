@@ -202,41 +202,47 @@ function BotLink({ link, className }: { link: BotLinkContent; className?: string
       target="_blank"
       rel="noopener noreferrer"
       className={cn(
-        "group/bot flex min-h-[76px] items-center gap-4 rounded-2xl border border-white/[0.065] bg-paper/40 p-4 transition-colors hover:border-white/[0.12] hover:bg-white/[0.035] focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none",
+        "group/bot flex min-h-[60px] items-center gap-3 rounded-xl bg-white/[0.035] px-3.5 py-3 transition-colors hover:bg-white/[0.06] focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none",
         className,
       )}
     >
-      <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-white/[0.05] text-ink-2 transition-colors group-hover/bot:text-ink">
+      <span className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-white/[0.05] text-ink-2 transition-colors group-hover/bot:text-ink">
         <Send className="size-4" strokeWidth={1.75} aria-hidden="true" />
       </span>
       <span className="min-w-0 flex-1">
-        <span className="block truncate text-[14.5px] font-medium text-ink">{link.label}</span>
-        <span className="num mt-1 block truncate text-[11.5px] text-ink-3">{link.handle}</span>
+        <span className="block truncate text-[14px] font-medium text-ink">{link.label}</span>
+        <span className="num mt-0.5 block truncate text-[11.5px] text-ink-3">{link.handle}</span>
       </span>
       <ArrowUpRight className="size-4 shrink-0 text-ink-3 transition-colors group-hover/bot:text-ink" strokeWidth={1.75} aria-hidden="true" />
     </a>
   )
 }
 
-function BotsSection({ bots }: { bots: NonNullable<FeaturesContent["bots"]> }) {
+function BotsCard({ bots }: { bots: NonNullable<FeaturesContent["bots"]> }) {
   return (
-    <section aria-label={bots.title} className="mt-12 md:mt-16">
-      <div className="flex items-center gap-3.5">
-        <span className="flex size-11 shrink-0 items-center justify-center rounded-xl bg-white/[0.05] text-ink">
-          <Send className="size-5" strokeWidth={1.75} aria-hidden="true" />
+    <details aria-label={bots.title} className="group mt-6 rounded-2xl border border-white/[0.07] bg-surface/40 transition-colors open:border-white/[0.1] open:bg-white/[0.025] md:mt-8">
+      <summary className="flex min-h-[72px] w-full cursor-pointer list-none items-center gap-4 rounded-2xl p-4 text-left transition-colors hover:bg-white/[0.025] focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none md:px-5 [&::-webkit-details-marker]:hidden">
+        <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-white/[0.05] text-ink">
+          <Send className="size-4" strokeWidth={1.75} aria-hidden="true" />
         </span>
-        <div>
-          <h3 className="font-serif text-[28px] leading-tight font-[380] tracking-[-0.02em] text-ink">{bots.title}</h3>
-          <p className="mt-1 text-[13.5px] leading-5 text-ink-2">{bots.text}</p>
-        </div>
-      </div>
-      <div className="mt-6 grid gap-3 md:grid-cols-2">
-        <BotLink link={bots.channel} className="md:col-span-2" />
+        <span className="min-w-0 flex-1">
+          <span className="block text-[14.5px] font-medium text-ink">{bots.title}</span>
+          <span className="mt-1 block text-[12.5px] leading-5 text-ink-2">{bots.text}</span>
+        </span>
+        <span className="num hidden shrink-0 text-[12px] text-ink-3 sm:block">{bots.channel.handle}</span>
+        <ChevronDown
+          className="size-4 shrink-0 text-ink-3 transition-transform duration-300 group-open:rotate-180 motion-reduce:transition-none"
+          strokeWidth={1.75}
+          aria-hidden="true"
+        />
+      </summary>
+      <div className="grid gap-2.5 px-4 pt-1 pb-4 sm:grid-cols-2 md:px-5 md:pb-5">
+        <BotLink link={bots.channel} className="sm:col-span-2" />
         {bots.links.map((link) => (
           <BotLink key={link.href} link={link} />
         ))}
       </div>
-    </section>
+    </details>
   )
 }
 
@@ -269,7 +275,7 @@ function GitHubCard({ github }: { github: NonNullable<FeaturesContent["github"]>
   )
 }
 
-/** The product section: two tiles, three facts, and optional bots and GitHub sections.
+/** The product section: two tiles, three facts, and optional bots and GitHub cards.
  *  Phones stack the tiles one under another. */
 export function Features({ label, title, lead, research, sources, schedule, privacy, languages, bots, github }: FeaturesContent) {
   return (
@@ -285,7 +291,7 @@ export function Features({ label, title, lead, research, sources, schedule, priv
           </Tile>
         </div>
         <Facts schedule={schedule} privacy={privacy} languages={languages} />
-        {bots && <BotsSection bots={bots} />}
+        {bots && <BotsCard bots={bots} />}
         {github && <GitHubCard github={github} />}
       </div>
     </section>

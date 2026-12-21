@@ -110,8 +110,8 @@ export const site = {
       more: "+sh",
     },
     bots: {
-      title: "Telegram bots",
-      text: "The bots channel and two file-renaming tools.",
+      title: "Bots & channel",
+      text: "Channel and file-renaming tools.",
       channel: { label: "Other Bots⚡", handle: "@OtherBs", href: "https://t.me/OtherBs" },
       links: [
         { label: "Auto Rename Bot", handle: "@DigitalAutoRenameBot", href: "http://t.me/DigitalAutoRenameBot" },
