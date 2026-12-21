@@ -1,4 +1,4 @@
-import { ArrowUpRight, ChevronDown, Telescope } from "lucide-react"
+import { ArrowUpRight, ChevronDown, Send, Telescope } from "lucide-react"
 
 import { fill } from "@/lib/fill"
 import { cn } from "@/lib/utils"
@@ -6,6 +6,7 @@ import { Cite } from "./cite"
 import { SectionHead } from "./section-head"
 
 type TileText = { eyebrow: string; title: string; text: string }
+type BotLinkContent = { label: string; handle: string; href: string }
 
 export type FeaturesContent = {
   label: string
@@ -27,6 +28,7 @@ export type FeaturesContent = {
   schedule: { title: string; text: string; days: string[]; on: number[]; at: string }
   privacy: { title: string; text: string; setting: string }
   languages: { title: string; text: string; codes: string[]; more: string }
+  bots?: { title: string; text: string; channel: BotLinkContent; links: BotLinkContent[] }
   github?: { title: string; text: string; handle: string; href: string }
 }
 
@@ -192,6 +194,51 @@ export function Tile({ eyebrow, title, text, children, className, bleed }: TileP
   )
 }
 
+function BotLink({ link, className }: { link: BotLinkContent; className?: string }) {
+  return (
+    <a
+      href={link.href}
+      target="_blank"
+      rel="noopener noreferrer"
+      className={cn(
+        "group/bot flex min-h-[76px] items-center gap-4 rounded-2xl border border-white/[0.065] bg-paper/40 p-4 transition-colors hover:border-white/[0.12] hover:bg-white/[0.035] focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none",
+        className,
+      )}
+    >
+      <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-white/[0.05] text-ink-2 transition-colors group-hover/bot:text-ink">
+        <Send className="size-4" strokeWidth={1.75} aria-hidden="true" />
+      </span>
+      <span className="min-w-0 flex-1">
+        <span className="block truncate text-[14.5px] font-medium text-ink">{link.label}</span>
+        <span className="num mt-1 block truncate text-[11.5px] text-ink-3">{link.handle}</span>
+      </span>
+      <ArrowUpRight className="size-4 shrink-0 text-ink-3 transition-colors group-hover/bot:text-ink" strokeWidth={1.75} aria-hidden="true" />
+    </a>
+  )
+}
+
+function BotsSection({ bots }: { bots: NonNullable<FeaturesContent["bots"]> }) {
+  return (
+    <section aria-label={bots.title} className="mt-12 md:mt-16">
+      <div className="flex items-center gap-3.5">
+        <span className="flex size-11 shrink-0 items-center justify-center rounded-xl bg-white/[0.05] text-ink">
+          <Send className="size-5" strokeWidth={1.75} aria-hidden="true" />
+        </span>
+        <div>
+          <h3 className="font-serif text-[28px] leading-tight font-[380] tracking-[-0.02em] text-ink">{bots.title}</h3>
+          <p className="mt-1 text-[13.5px] leading-5 text-ink-2">{bots.text}</p>
+        </div>
+      </div>
+      <div className="mt-6 grid gap-3 md:grid-cols-2">
+        <BotLink link={bots.channel} className="md:col-span-2" />
+        {bots.links.map((link) => (
+          <BotLink key={link.href} link={link} />
+        ))}
+      </div>
+    </section>
+  )
+}
+
 function GitHubMark() {
   return (
     <svg viewBox="0 0 24 24" fill="currentColor" className="size-5" aria-hidden="true">
@@ -221,9 +268,9 @@ function GitHubCard({ github }: { github: NonNullable<FeaturesContent["github"]>
   )
 }
 
-/** The product section: two tiles, three facts and an optional GitHub profile card.
+/** The product section: two tiles, three facts, and optional bots and GitHub sections.
  *  Phones stack the tiles one under another. */
-export function Features({ label, title, lead, research, sources, schedule, privacy, languages, github }: FeaturesContent) {
+export function Features({ label, title, lead, research, sources, schedule, privacy, languages, bots, github }: FeaturesContent) {
   return (
     <section id="projects" className="relative">
       <div className="container-x relative py-16 max-md:py-12 md:py-24">
@@ -237,6 +284,7 @@ export function Features({ label, title, lead, research, sources, schedule, priv
           </Tile>
         </div>
         <Facts schedule={schedule} privacy={privacy} languages={languages} />
+        {bots && <BotsSection bots={bots} />}
         {github && <GitHubCard github={github} />}
       </div>
     </section>
