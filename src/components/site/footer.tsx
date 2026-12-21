@@ -13,6 +13,7 @@ export type FooterContent = {
   /** the year in the © line, as a number such as 2026. Don't pass new Date().getFullYear(): with cacheComponents
    *  (on in new Next.js projects) `next build` stops at a date read during prerendering */
   year: number
+  yearSuffix?: string
   description: string
   details?: string[]
   email: string
@@ -26,7 +27,7 @@ export type FooterContent = {
 }
 
 /** The footer: a short description, link columns that fold on phones, and the name set large, fading into the night. */
-export function Footer({ name, legalName, year, description, details, email, status, nav, columns, credit }: FooterContent) {
+export function Footer({ name, legalName, year, yearSuffix, description, details, email, status, nav, columns, credit }: FooterContent) {
   return (
     <footer className="relative overflow-hidden">
       <div className="container-x grid gap-12 pt-16 pb-10 max-md:gap-6 max-md:pt-12 max-md:pb-6 md:grid-cols-12">
@@ -86,7 +87,7 @@ export function Footer({ name, legalName, year, description, details, email, sta
       </div>
       <div className="container-x flex flex-col gap-2 pb-6 text-[13px] text-ink-3 sm:flex-row sm:items-center sm:gap-6">
         <p className="num">
-          © {year} {legalName}
+          © {year}{yearSuffix} {legalName}
         </p>
         <a href={`mailto:${email}`} className={cn("hover:text-ink", tap)}>
           {email}
