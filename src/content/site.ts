@@ -107,6 +107,12 @@ export const site = {
       codes: ["PY", "RS", "TS", "KT", "JS"],
       more: "+sh",
     },
+    github: {
+      title: "More on GitHub",
+      text: "Repositories, releases and open-source work.",
+      handle: "@yuIlariy",
+      href: "https://github.com/yuIlariy",
+    },
   },
 
   final: {
