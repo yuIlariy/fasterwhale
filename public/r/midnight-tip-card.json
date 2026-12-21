@@ -1,0 +1,33 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "midnight-tip-card",
+  "title": "Midnight tip card",
+  "author": "Vilqor <https://vilqor.com>",
+  "description": "A collapsible support card with compact network addresses and copy buttons.",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "utils",
+    "https://midnight-lite.vilqor.com/r/midnight-theme.json"
+  ],
+  "files": [
+    {
+      "path": "src/components/site/tip-card.tsx",
+      "content": "\"use client\"\n\nimport { Check, ChevronDown, Copy, HandCoins } from \"lucide-react\"\nimport { useState } from \"react\"\n\nimport { fill } from \"@/lib/fill\"\nimport { cn } from \"@/lib/utils\"\n\nexport type TipCardContent = {\n  title: string\n  description: string\n  meta: string\n  note: string\n  items: { id: string; network: string; value: string }[]\n  copyLabel: string\n  copiedLabel: string\n  copyAriaLabel: string\n  copiedAriaLabel: string\n}\n\nexport function TipCard({ title, description, meta, note, items, copyLabel, copiedLabel, copyAriaLabel, copiedAriaLabel }: TipCardContent) {\n  const [copied, setCopied] = useState<string | null>(null)\n\n  const copy = async (id: string, value: string) => {\n    try {\n      await navigator.clipboard.writeText(value)\n      setCopied(id)\n    } catch {\n      setCopied(null)\n    }\n  }\n\n  return (\n    <div className=\"relative z-10 -mt-6 pb-12 md:-mt-16 md:pb-24\">\n      <div className=\"container-x\">\n        <details aria-label={title} className=\"group overflow-hidden rounded-3xl border border-white/[0.07] bg-surface/40 transition-colors open:border-white/[0.1] open:bg-white/[0.025]\">\n          <summary className=\"flex min-h-[76px] w-full cursor-pointer list-none items-center gap-3 rounded-3xl p-4 text-left transition-colors hover:bg-white/[0.025] focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none md:px-5 [&::-webkit-details-marker]:hidden\">\n            <span className=\"flex size-10 shrink-0 items-center justify-center rounded-xl bg-brand-soft text-brand-ink\">\n              <HandCoins className=\"size-[18px]\" strokeWidth={1.75} aria-hidden=\"true\" />\n            </span>\n            <span className=\"min-w-0 flex-1\">\n              <span className=\"block text-[14px] font-medium text-ink\">{title}</span>\n              <span className=\"mt-1 block text-[12px] leading-5 text-ink-2\">{description}</span>\n            </span>\n            <span className=\"num hidden shrink-0 text-[11px] text-ink-3 lg:block\">{meta}</span>\n            <ChevronDown className=\"size-4 shrink-0 text-ink-3 transition-transform duration-300 group-open:rotate-180 motion-reduce:transition-none\" strokeWidth={1.75} aria-hidden=\"true\" />\n          </summary>\n          <div className=\"border-t border-white/[0.06] p-4 md:p-5\">\n            <ul className=\"grid gap-2.5 md:grid-cols-2\">\n              {items.map((item) => {\n                const isCopied = copied === item.id\n                const network = { network: item.network }\n                return (\n                  <li key={item.id} className=\"min-w-0 rounded-2xl border border-white/[0.045] bg-paper/40 p-3.5\">\n                    <div className=\"flex min-h-11 items-center justify-between gap-3\">\n                      <span className=\"text-[12px] leading-5 font-medium text-ink\">{item.network}</span>\n                      <button\n                        type=\"button\"\n                        onClick={() => void copy(item.id, item.value)}\n                        aria-label={fill(isCopied ? copiedAriaLabel : copyAriaLabel, network)}\n                        className={cn(\n                          \"inline-flex min-h-11 shrink-0 items-center justify-center gap-1.5 rounded-full border border-white/[0.07] bg-white/[0.035] px-3 text-[11px] text-ink-2 transition-colors hover:bg-white/[0.07] hover:text-ink focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none\",\n                          isCopied && \"border-positive/20 bg-positive/10 text-positive hover:bg-positive/10 hover:text-positive\",\n                        )}\n                      >\n                        {isCopied ? <Check className=\"size-3.5\" strokeWidth={1.75} aria-hidden=\"true\" /> : <Copy className=\"size-3.5\" strokeWidth={1.75} aria-hidden=\"true\" />}\n                        <span aria-live=\"polite\">{isCopied ? copiedLabel : copyLabel}</span>\n                      </button>\n                    </div>\n                    <code className=\"num mt-1 block text-[11px] leading-5 break-all text-ink-2 select-all\">{item.value}</code>\n                  </li>\n                )\n              })}\n            </ul>\n            <p className=\"mt-4 text-[11px] leading-5 text-ink-3\">{note}</p>\n          </div>\n        </details>\n      </div>\n    </div>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "@components/midnight/tip-card.tsx"
+    },
+    {
+      "path": "src/lib/fill.ts",
+      "content": "/** Fills {name} placeholders: fill(\"Source {n}: {title}\", { n: 1, title: \"FAQ\" }). */\nexport const fill = (text: string, values: Record<string, string | number>) =>\n  text.replace(/\\{(\\w+)\\}/g, (m, k: string) => (k in values ? String(values[k]) : m))\n",
+      "type": "registry:lib",
+      "target": "@lib/fill.ts"
+    }
+  ],
+  "docs": "The block takes its words as props; the types sit at the top of the file. Name the theme in the same command, for example: npx shadcn@latest add https://midnight-lite.vilqor.com/r/midnight-theme.json https://midnight-lite.vilqor.com/r/midnight-tip-card.json. Copy buttons use the browser Clipboard API in a secure context. Works with the Radix and the Base UI styles of shadcn/ui; React Aria (aria-nova) is not supported yet.\nThe full Midnight template, with seven more sections, forms and analytics: https://templates.vilqor.com/midnight?ref=shadcn",
+  "categories": [
+    "cta"
+  ],
+  "type": "registry:block"
+}
