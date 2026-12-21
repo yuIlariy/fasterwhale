@@ -30,9 +30,15 @@ export const site = {
     // phones show the tagline above the title
     tagline: "AOSP, Telegram, open source & ads management",
     title: { lead: "Code, builds", accent: "& bots." },
-    lead: "I'm NAm. I build AOSP ROMs for Redmi 12C and POCO C55, async Telegram frameworks like vekgram, and full-stack file bots — open source, shipped from the night shift. I also manage ad campaigns.",
+    lead: "I'm NAm — developer, ROM builder and ads manager.",
     // phones show this shorter lead under the title
-    leadShort: "AOSP ROMs, Telegram frameworks, bots and ads management. Open source, by NAm.",
+    leadShort: "Developer, ROM builder and ads manager.",
+    details: [
+      "AOSP releases for Redmi 12C and POCO C55.",
+      "Telegram frameworks, bots and channel tools.",
+      "Ads management and campaign support.",
+      "Open-source code, shared from the night shift.",
+    ],
     primary: { label: "See projects", href: hrefs.projectsOnHome },
     secondary: { label: "Get in touch", href: hrefs.contact },
   },
@@ -165,13 +171,7 @@ export const site = {
   footer: {
     year: 2026,
     yearSuffix: "-present",
-    description: "NAm — developer, ROM builder and ads manager.",
-    details: [
-      "AOSP releases for Redmi 12C and POCO C55.",
-      "Telegram frameworks, bots and channel tools.",
-      "Ads management and campaign support.",
-      "Code and releases shared in the open.",
-    ],
+    description: "FasterWhale is open for development, ROM releases and ads campaigns. Choose Telegram or email to start a conversation.",
     status: "All systems shipping",
     nav: "Footer",
     columns: [
