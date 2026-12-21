@@ -163,8 +163,8 @@ export const site = {
   note: null as { text: string; link: { label: string; href: string } } | null,
 
   footer: {
-    // the year in the © line; change it each January
     year: 2026,
+    yearSuffix: "-present",
     description: "NAm — developer, ROM builder and ads manager.",
     details: [
       "AOSP releases for Redmi 12C and POCO C55.",
