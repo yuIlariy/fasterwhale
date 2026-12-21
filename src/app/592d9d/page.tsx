@@ -85,7 +85,7 @@ export default function ContactPage() {
           </Link>
         </div>
       </main>
-      <Footer name={site.name} legalName={site.legalName} description={site.description} email={site.email} {...site.footer} />
+      <Footer name={site.name} legalName={site.legalName} email={site.email} {...site.footer} />
     </>
   )
 }
