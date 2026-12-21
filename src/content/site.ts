@@ -51,7 +51,7 @@ export const site = {
         { title: "vekgram — async Telegram MTProto framework", where: "Python" },
         { title: "Infinity X — Android 17 for Redmi 12C", where: "AOSP" },
         { title: "AxionOS — Android 16 for POCO C55", where: "AOSP", reading: true },
-        { title: "WZML-X — torrent & link leech bot", where: "Python" },
+        { title: "Digital Renamer — Telegram file renamer bot", where: "Python" },
       ],
       footer: { read: "30+ repos", kept: "open source" },
     },
@@ -68,9 +68,9 @@ export const site = {
         { text: "." },
       ],
       sources: [
-        { n: 1, title: "vekgram, WZML-X, file bots", where: "Python · MTProto / aiogram" },
-        { n: 2, title: "WarpCrypto, swiftcrypto", where: "Rust · PyO3" },
-        { n: 3, title: "This site, ServerBee dashboard", where: "TypeScript · Next.js / React" },
+        { n: 1, title: "vekgram, renamer bots, file bots", where: "Python · MTProto / aiogram" },
+        { n: 2, title: "swiftcrypto", where: "Rust · PyO3" },
+        { n: 3, title: "This site", where: "TypeScript · Next.js / React" },
       ],
     },
     // three facts, each shown with the piece of the product that proves it
@@ -117,7 +117,7 @@ export const site = {
           { label: "vekgram", href: "https://github.com/yuIlariy/vekgram" },
           { label: "Infinity X", href: "https://github.com/yuIlariy/infinity-x-earth" },
           { label: "AxionOS", href: "https://github.com/yuIlariy/AxionOS-earth" },
-          { label: "WZML-X", href: "https://github.com/yuIlariy/WZML-X" },
+          { label: "Digital Renamer", href: "https://github.com/yuIlariy/Digital-Renamer-Bot" },
         ],
       },
       {
@@ -132,8 +132,7 @@ export const site = {
       {
         title: "More",
         links: [
-          { label: "ServerBee", href: "https://github.com/yuIlariy/ServerBee" },
-          { label: "WarpCrypto", href: "https://github.com/yuIlariy/WarpCrypto" },
+          { label: "vekgramgen", href: "https://github.com/yuIlariy/vekgramgen" },
           { label: "swiftcrypto", href: "https://github.com/yuIlariy/swiftcrypto" },
           { label: "All repositories", href: "https://github.com/yuIlariy?tab=repositories" },
         ],
