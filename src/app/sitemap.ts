@@ -4,7 +4,9 @@ import { site } from "@/content/site"
 
 export const dynamic = "force-static"
 
-// One page. Add an entry for each page you add.
 export default function sitemap(): MetadataRoute.Sitemap {
-  return [{ url: site.url, changeFrequency: "monthly", priority: 1 }]
+  return [
+    { url: site.url, changeFrequency: "monthly", priority: 1 },
+    { url: `${site.url}/contact`, changeFrequency: "monthly", priority: 0.8 },
+  ]
 }

@@ -1,6 +1,6 @@
 # FasterWhale
 
-The personal site of **Ilariy** — [fasterwhale.com](https://fasterwhale.com). AOSP builds, Telegram tooling and
+The personal site of **NAm** — [fasterwhale.com](https://fasterwhale.com). AOSP builds, Telegram tooling and
 open-source projects, shipped from the night shift.
 
 Built on [Midnight Lite](https://github.com/vilqor/midnight-lite), a free dark landing-page template (MIT):
