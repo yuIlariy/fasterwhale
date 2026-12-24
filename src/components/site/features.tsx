@@ -42,13 +42,13 @@ function ResearchArt({ r }: { r: FeaturesContent["research"] }) {
           <Telescope className="size-3.5" strokeWidth={1.75} aria-hidden="true" /> {r.status}
         </span>
       </p>
-      <ul className="grid gap-2.5">
+      <ul className="grid gap-2">
         {r.rows.map((row, index) => (
           <li key={row.title}>
-            <details className="group rounded-2xl border border-white/[0.055] bg-paper/40 transition-colors open:border-white/[0.1] open:bg-white/[0.035]">
-              <summary className="flex min-h-14 w-full cursor-pointer list-none items-center gap-4 rounded-2xl px-4 py-3.5 text-left transition-colors hover:bg-white/[0.025] focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none [&::-webkit-details-marker]:hidden">
+            <details className="group rounded-xl border border-white/[0.05] bg-paper/40 transition-colors open:border-white/[0.09] open:bg-white/[0.03]">
+              <summary className="flex min-h-12 w-full cursor-pointer list-none items-center gap-3.5 rounded-xl px-3.5 py-3 text-left transition-colors hover:bg-white/[0.02] focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none [&::-webkit-details-marker]:hidden">
                 <span className="num w-6 shrink-0 text-[11px] tracking-[0.08em] text-ink-3">{String(index + 1).padStart(2, "0")}</span>
-                <span className="min-w-0 flex-1 text-[15px] leading-6 font-medium break-words text-ink">{row.title}</span>
+                <span className="min-w-0 flex-1 text-[14px] leading-6 font-medium break-words text-ink">{row.title}</span>
                 <span className="num hidden shrink-0 rounded-full bg-white/[0.045] px-2.5 py-1 text-[10.5px] tracking-[0.04em] text-ink-3 uppercase sm:block">
                   {row.where}
                 </span>
@@ -58,8 +58,8 @@ function ResearchArt({ r }: { r: FeaturesContent["research"] }) {
                   aria-hidden="true"
                 />
               </summary>
-              <div className="px-4 pt-1 pb-4 sm:pr-12 sm:pl-14">
-                <p className="max-w-[58ch] text-[13.5px] leading-6 text-ink-2">{row.description}</p>
+              <div className="px-3.5 pt-0.5 pb-3.5 sm:pr-11 sm:pl-[52px]">
+                <p className="max-w-[58ch] text-[13px] leading-6 text-ink-2">{row.description}</p>
                 <a
                   href={row.href}
                   target="_blank"
@@ -174,22 +174,22 @@ type TileProps = TileText & {
   bleed?: boolean
 }
 
-/** A product tile: a short label, one big two-tone sentence, then the visual. */
+/** A product tile: a short label, one two-tone sentence, then the visual. */
 export function Tile({ eyebrow, title, text, children, className, bleed }: TileProps) {
   return (
     <div className={cn("tile flex flex-col overflow-hidden", className)}>
-      <div className="px-8 pt-8 max-md:px-6 max-md:pt-6 md:px-10 md:pt-10">
-        <p className="text-[14px] font-medium text-brand-ink">{eyebrow}</p>
-        <h3 className="mt-3 max-w-[560px] text-[26px] leading-[32px] font-semibold tracking-[-0.025em] text-balance max-md:text-[21px] max-md:leading-[27px] md:text-[30px] md:leading-[36px]">
+      <div className="px-6 pt-6 md:px-8 md:pt-8">
+        <p className="text-[13px] font-medium text-brand-ink">{eyebrow}</p>
+        <h3 className="mt-2.5 max-w-[480px] text-[21px] leading-[27px] font-semibold tracking-[-0.02em] text-balance text-ink md:text-[24px] md:leading-[30px]">
           <span className="text-ink">{title}.</span> <span className="text-ink-3">{text}</span>
         </h3>
       </div>
       {bleed ? (
-        <div className="relative mt-10 h-[300px] overflow-hidden [mask-image:linear-gradient(to_bottom,black_60%,transparent)] max-md:mt-6 max-md:h-[236px]">
-          <div className="absolute top-0 left-8 w-[118%] max-md:right-6 max-md:left-6 max-md:w-auto md:left-10">{children}</div>
+        <div className="relative mt-8 h-[280px] overflow-hidden [mask-image:linear-gradient(to_bottom,black_60%,transparent)] max-md:mt-5 max-md:h-[230px]">
+          <div className="absolute top-0 left-6 w-[118%] max-md:right-6 max-md:left-6 max-md:w-auto md:left-8">{children}</div>
         </div>
       ) : (
-        <div className="mt-auto px-8 pt-10 pb-8 max-md:px-6 max-md:pt-6 max-md:pb-6 md:px-10 md:pb-10">{children}</div>
+        <div className="mt-auto px-6 pt-8 pb-6 max-md:pt-6 md:px-8 md:pb-8">{children}</div>
       )}
     </div>
   )
@@ -282,17 +282,31 @@ export function Features({ label, title, lead, research, sources, schedule, priv
     <section id={anchors.projects} className="relative">
       <div className="container-x relative py-16 max-md:py-12 md:py-24">
         <SectionHead label={label} title={title} lead={lead} />
-        <div className="mt-12 grid gap-5 max-md:mt-8 max-md:gap-3 md:mt-16 lg:grid-cols-12">
-          <Tile {...research} className="lg:col-span-7">
-            <ResearchArt r={research} />
-          </Tile>
-          <Tile {...sources} className="lg:col-span-5">
-            <SourcesArt s={sources} />
-          </Tile>
+        <div className="mt-10 grid gap-4 max-md:mt-7 max-md:gap-3 md:mt-14 lg:grid-cols-12">
+          <div data-reveal className="lg:col-span-7">
+            <Tile {...research} className="h-full">
+              <ResearchArt r={research} />
+            </Tile>
+          </div>
+          <div data-reveal style={{ "--reveal-delay": "90ms" } as React.CSSProperties} className="lg:col-span-5">
+            <Tile {...sources} className="h-full">
+              <SourcesArt s={sources} />
+            </Tile>
+          </div>
         </div>
-        <Facts schedule={schedule} privacy={privacy} languages={languages} />
-        {bots && <BotsCard bots={bots} />}
-        {github && <GitHubCard github={github} />}
+        <div data-reveal>
+          <Facts schedule={schedule} privacy={privacy} languages={languages} />
+        </div>
+        {bots && (
+          <div data-reveal>
+            <BotsCard bots={bots} />
+          </div>
+        )}
+        {github && (
+          <div data-reveal>
+            <GitHubCard github={github} />
+          </div>
+        )}
       </div>
     </section>
   )

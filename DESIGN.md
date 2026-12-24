@@ -53,9 +53,10 @@ Titles are sentence case and short. Inputs are at least 16 px on phones (Safari 
 ## Layout
 
 - Width: `container-x` (max 1200 px, 24 px gutter on phones, 20 px under 380 px, 40 px from md).
-- Section rhythm: `py-16 max-md:py-12 md:py-24`; heading to content `mt-12 md:mt-16`.
+- Section rhythm: `py-16 max-md:py-12 md:py-24`; heading to content `mt-10 max-md:mt-7 md:mt-14`.
 - Phone spacing steps: 8 · 12 · 16 · 24 · 32 · 48 px. Card padding 24 on phones, gap between cards 12.
-- Headings: `<SectionHead label title lead />`, centred.
+- Headings: `<SectionHead label title lead />`, set from the left like an editorial page.
+- The hero and the contact page are an asymmetric split from md up: the statement and the actions on the left, a compact panel (the capabilities list, the contact cards) on the right; phones stack the two columns.
 
 ## Surfaces
 
@@ -97,8 +98,11 @@ Cards don't nest: an inner row is a flat fill (`bg-paper/60` or `bg-white/[0.04]
 
 - Decoration only, defined in the "Magic layer" of `globals.css`, and all of it stops for `prefers-reduced-motion`.
   So do the header's transitions, the footer's plus and the tooltip's zoom (`motion-reduce:`).
-- Allowed: slow glints, sparks along guilloche lines, twinkling stars, fades, and one slow sheen across the accent
-  buttons (`shine`, once every 5.5 s).
+- Allowed: slow glints, sparks along guilloche lines, twinkling stars, fades, one slow sheen across the accent
+  buttons (`shine`, once every 5.5 s), scroll-linked reveals (`[data-reveal]` rises in once, staggered with
+  `--reveal-delay`), and the thin reading-progress line at the very top of the page.
+- Reveals are added by `src/components/reveal.tsx`, which sets `.motion` on `<html>`; the hidden start state lives
+  only behind `prefers-reduced-motion: no-preference`, and phones get static, fully visible content.
 - Not allowed: light beams running around borders, spinning ornaments, bouncing, pulsing or blinking buttons, any
   faster or brighter loop on a button.
 

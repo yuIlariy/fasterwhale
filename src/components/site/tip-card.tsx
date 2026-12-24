@@ -31,7 +31,7 @@ export function TipCard({ title, description, meta, note, items, copyLabel, copi
   }
 
   return (
-    <div className="relative z-10 -mt-6 pb-12 md:-mt-16 md:pb-24">
+    <div data-reveal className="relative z-10 -mt-6 pb-12 md:-mt-16 md:pb-24">
       <div className="container-x">
         <details aria-label={title} className="group overflow-hidden rounded-3xl border border-white/[0.07] bg-surface/40 transition-colors open:border-white/[0.1] open:bg-white/[0.025]">
           <summary className="flex min-h-[76px] w-full cursor-pointer list-none items-center gap-3 rounded-3xl p-4 text-left transition-colors hover:bg-white/[0.025] focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none md:px-5 [&::-webkit-details-marker]:hidden">

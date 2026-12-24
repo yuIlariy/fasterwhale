@@ -27,12 +27,15 @@ export const site = {
   },
 
   hero: {
-    // phones show the tagline above the title
+    // the tagline above the title; phones show the shorter one
     tagline: "AOSP, Telegram, open source & ads management",
+    taglineShort: "AOSP · Telegram · open source",
     title: { lead: "Code, builds", accent: "& bots." },
     lead: "I'm NAm — developer, ROM builder and ads manager.",
     // phones show this shorter lead under the title
     leadShort: "Developer, ROM builder and ads manager.",
+    // the label over the capabilities panel on the right
+    detailsLabel: "Focus areas",
     details: [
       "AOSP releases for Redmi 12C and POCO C55.",
       "Telegram frameworks, bots and channel tools.",

@@ -49,40 +49,44 @@ export default function ContactPage() {
       <main id={anchors.main} className="relative overflow-hidden">
         <NightSky className="absolute inset-0 [mask-image:linear-gradient(to_bottom,black_35%,transparent)]" count={80} seed={29} />
         <div aria-hidden="true" className="glow-center absolute inset-0" />
-        <div className="container-x relative py-36 text-center max-md:py-28 md:py-44">
-          <p className="eyebrow-star">
-            <StarGlyph /> {contact.label}
-          </p>
-          <h1 className="display mx-auto mt-6 max-w-[900px] text-[clamp(44px,7vw,96px)] max-md:text-[clamp(40px,12.8vw,52px)]">
-            {contact.title.lead} <br />
-            <em className="glint">{contact.title.accent}</em>
-          </h1>
-          <p className="lead mx-auto mt-6 max-w-[560px]">{contact.lead}</p>
-          <div className="mx-auto mt-12 grid max-w-[820px] gap-4 text-left sm:grid-cols-2">
-            {contact.channels.map((channel) => (
-              <ContactCard
-                key={channel.id}
-                channel={channel}
-                icon={
-                  channel.id === "telegram" ? (
-                    <Send className="size-5" strokeWidth={1.75} aria-hidden="true" />
-                  ) : (
-                    <Mail className="size-5" strokeWidth={1.75} aria-hidden="true" />
-                  )
-                }
-              />
-            ))}
+        <div className="container-x relative py-32 max-md:py-24 md:py-40">
+          <div className="grid gap-10 text-left md:grid-cols-12 md:gap-8 lg:gap-14">
+            <div data-reveal className="md:col-span-6 lg:col-span-7">
+              <p className="eyebrow-star">
+                <StarGlyph /> {contact.label}
+              </p>
+              <h1 className="display mt-5 max-w-[640px] text-[clamp(42px,6vw,88px)] max-md:text-[clamp(38px,12vw,52px)] max-md:leading-[1.02]">
+                {contact.title.lead} <br />
+                <em className="glint">{contact.title.accent}</em>
+              </h1>
+              <p className="lead mt-6 max-w-[460px]">{contact.lead}</p>
+              <Link
+                href={paths.home}
+                className={cn(
+                  buttonVariants({ variant: "ghost" }),
+                  "mt-9 inline-flex min-h-11 items-center gap-2 rounded-full border border-white/[0.1] bg-white/[0.04] px-5 text-[14px] text-ink-2 hover:bg-white/[0.08] hover:text-ink",
+                )}
+              >
+                <ArrowLeft className="size-4" strokeWidth={1.75} aria-hidden="true" />
+                {contact.back}
+              </Link>
+            </div>
+            <div data-reveal style={{ "--reveal-delay": "120ms" } as React.CSSProperties} className="grid content-start gap-4 md:col-span-6 lg:col-span-5">
+              {contact.channels.map((channel) => (
+                <ContactCard
+                  key={channel.id}
+                  channel={channel}
+                  icon={
+                    channel.id === "telegram" ? (
+                      <Send className="size-5" strokeWidth={1.75} aria-hidden="true" />
+                    ) : (
+                      <Mail className="size-5" strokeWidth={1.75} aria-hidden="true" />
+                    )
+                  }
+                />
+              ))}
+            </div>
           </div>
-          <Link
-            href={paths.home}
-            className={cn(
-              buttonVariants({ variant: "ghost" }),
-              "mt-10 inline-flex min-h-11 items-center gap-2 rounded-full px-5 text-[14px] text-ink-2 hover:text-ink",
-            )}
-          >
-            <ArrowLeft className="size-4" strokeWidth={1.75} aria-hidden="true" />
-            {contact.back}
-          </Link>
         </div>
       </main>
       <Footer name={site.name} legalName={site.legalName} email={site.email} {...site.footer} />
