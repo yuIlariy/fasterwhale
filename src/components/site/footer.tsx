@@ -25,11 +25,11 @@ export type FooterContent = {
   credit?: { label: string; href: string } | null
 }
 
-/** The footer: a short description, link columns that fold on phones, and the name set large, fading into the night. */
+/** The footer: a short description, link columns that fold on phones, and the bottom line. */
 export function Footer({ name, legalName, year, yearSuffix, description, email, status, nav, columns, credit }: FooterContent) {
   return (
     <footer className="relative overflow-hidden">
-      <div className="container-x grid gap-12 pt-16 pb-10 max-md:gap-6 max-md:pt-12 max-md:pb-6 md:grid-cols-12">
+      <div className="container-x grid gap-12 pt-14 pb-10 max-md:gap-6 max-md:pt-10 max-md:pb-6 md:grid-cols-12">
         <div className="md:col-span-5">
           <Logo name={name} />
           <p className="mt-4 max-w-[340px] text-[13px] leading-5 text-ink-2">{description}</p>
@@ -88,13 +88,6 @@ export function Footer({ name, legalName, year, yearSuffix, description, email, 
           </a>
         )}
       </div>
-      {/* the name, set large and fading into the night */}
-      <p
-        aria-hidden="true"
-        className="pointer-events-none -mb-[0.2em] text-center font-serif text-[clamp(96px,24vw,360px)] leading-[0.9] font-[340] tracking-[-0.04em] text-transparent select-none [background-clip:text] [background-image:linear-gradient(to_bottom,color-mix(in_oklab,var(--brand)_32%,transparent),transparent_85%)] max-md:text-[30vw]"
-      >
-        {name}
-      </p>
     </footer>
   )
 }

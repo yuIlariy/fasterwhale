@@ -166,7 +166,7 @@
       "font-variant-numeric": "tabular-nums"
     },
     "@utility tile": {
-      "border-radius": "32px",
+      "border-radius": "24px",
       "background": "var(--tile-bg)",
       "box-shadow": "var(--card-edge), var(--card-shadow)"
     },
@@ -266,6 +266,16 @@
       }
     },
     "@media (prefers-reduced-motion: no-preference)": {
+      "html.motion [data-reveal]": {
+        "opacity": "0",
+        "translate": "0 18px",
+        "transition": "opacity 0.7s var(--ease-out-soft), translate 0.7s var(--ease-out-soft)",
+        "transition-delay": "var(--reveal-delay, 0ms)"
+      },
+      "html.motion [data-reveal].revealed": {
+        "opacity": "1",
+        "translate": "0 0"
+      },
       ".ornament-in": {
         "animation": "ornament-in 0.9s ease-out both"
       },
@@ -291,6 +301,11 @@
     "@media (width < 48rem)": {
       ".twinkle, .glint-run, .meteor": {
         "animation": "none !important"
+      },
+      "html.motion [data-reveal]": {
+        "opacity": "1",
+        "translate": "none",
+        "transition": "none"
       }
     },
     "@keyframes ornament-in": {

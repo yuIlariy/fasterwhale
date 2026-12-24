@@ -1,6 +1,7 @@
 import { Fraunces, Geist, Geist_Mono } from "next/font/google"
 
 import { LegacyAnchors } from "@/components/legacy-anchors"
+import { Reveal } from "@/components/reveal"
 import { siteMetadata } from "@/lib/metadata"
 import "./globals.css"
 
@@ -24,6 +25,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body className="min-h-dvh">
         {children}
         <LegacyAnchors />
+        <Reveal />
       </body>
     </html>
   )

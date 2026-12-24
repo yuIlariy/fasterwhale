@@ -34,15 +34,24 @@ const idOf = (href: string) => href.split("#")[1] ?? ""
  *  One lit pill moves under the links: to the one you point at, otherwise to the section you are reading. */
 export function Header({ name, nav, link: aside, cta, backToTop }: HeaderContent) {
   const [island, setIsland] = useState(false)
+  const [progress, setProgress] = useState(0)
   const listRef = useRef<HTMLUListElement>(null)
   const [hoverBox, setHoverBox] = useState<Box | null>(null)
   const [active, setActive] = useState<{ id: string; box: Box | null } | null>(null)
 
   useEffect(() => {
-    const onScroll = () => setIsland(window.scrollY > 40)
+    const onScroll = () => {
+      setIsland(window.scrollY > 40)
+      const max = document.documentElement.scrollHeight - window.innerHeight
+      setProgress(max > 0 ? Math.min(1, window.scrollY / max) : 0)
+    }
     onScroll()
     window.addEventListener("scroll", onScroll, { passive: true })
-    return () => window.removeEventListener("scroll", onScroll)
+    window.addEventListener("resize", onScroll, { passive: true })
+    return () => {
+      window.removeEventListener("scroll", onScroll)
+      window.removeEventListener("resize", onScroll)
+    }
   }, [])
 
   // scroll spy: the section crossing the middle band of the screen is the current one
@@ -69,6 +78,10 @@ export function Header({ name, nav, link: aside, cta, backToTop }: HeaderContent
 
   return (
     <header className={cn("fixed inset-x-0 top-0 z-50 flex justify-center px-3 pr-[max(12px,env(safe-area-inset-right))] pl-[max(12px,env(safe-area-inset-left))] transition-[padding] duration-500 ease-out-soft motion-reduce:transition-none", island && "pt-3")}>
+      {/* the reading progress: a thin quiet line at the very top, scroll-linked, no transition */}
+      <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 h-0.5">
+        <div className="h-full w-full origin-left bg-white/25" style={{ transform: `scaleX(${progress})` }} />
+      </div>
       <div
         className={cn(
           "grid w-full grid-cols-[1fr_auto] items-center gap-4 transition-[max-width,height,padding,border-radius,background-color,box-shadow] duration-500 ease-out-soft motion-reduce:transition-none md:grid-cols-[1fr_auto_1fr]",
@@ -76,7 +89,7 @@ export function Header({ name, nav, link: aside, cta, backToTop }: HeaderContent
         )}
       >
         <Link href={hrefs.top} aria-label={fill(backToTop, { name })} className="justify-self-start rounded-md focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none max-md:inline-flex max-md:min-h-11 max-md:items-center pointer-coarse:inline-flex pointer-coarse:min-h-11 pointer-coarse:items-center">
-          <Logo name={name} className={cn("transition-[font-size] duration-500 motion-reduce:transition-none", island && "text-[22px]")} />
+          <Logo name={name} className={cn("transition-[font-size] duration-500 motion-reduce:transition-none", island && "text-[18px]")} />
         </Link>
 
         {/* the links sit in their own glass pill at the top; in the island the island is the pill */}

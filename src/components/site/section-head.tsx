@@ -16,16 +16,16 @@ type SectionHeadProps = {
   className?: string
 }
 
-/** Section header, centred: a star and a label, the title in Fraunces, an optional lead. */
+/** Section header, set from the left like an editorial page: a star and a label, the title in Fraunces, an optional lead. */
 export function SectionHead({ label, title, lead, className }: SectionHeadProps) {
   return (
-    <div className={cn("mx-auto max-w-[760px] text-center", className)}>
+    <div data-reveal className={cn("max-w-[760px] text-left", className)}>
       <p className="eyebrow-star">
         <StarGlyph />
         {label}
       </p>
       <h2 className="h2 mt-5">{title}</h2>
-      {lead && <p className="lead mx-auto mt-5 max-w-[600px]">{lead}</p>}
+      {lead && <p className="lead mt-5 max-w-[600px]">{lead}</p>}
     </div>
   )
 }

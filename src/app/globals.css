@@ -277,7 +277,7 @@ body::after {
 
 /* Large cards: the same material with a larger radius. */
 .tile {
-  border-radius: 32px;
+  border-radius: 24px;
   background: var(--tile-bg);
   box-shadow: var(--card-edge), var(--card-shadow);
 }
@@ -303,6 +303,25 @@ body::after {
   height: 1px;
   translate: 0 -50%;
   background: linear-gradient(90deg, var(--brand-glint), transparent);
+}
+
+/* Scroll-linked reveals: the hidden start state only exists once the page's motion script has run
+   (it adds .motion to <html>), and only for users who haven't asked for reduced motion, so content
+   is never hidden without a way to show it. Elements already on screen reveal at once, which gives
+   the hero its entrance; the rest rise in as they enter. */
+@media (prefers-reduced-motion: no-preference) {
+  html.motion [data-reveal] {
+    opacity: 0;
+    translate: 0 18px;
+    transition:
+      opacity 0.7s var(--ease-out-soft),
+      translate 0.7s var(--ease-out-soft);
+    transition-delay: var(--reveal-delay, 0ms);
+  }
+  html.motion [data-reveal].revealed {
+    opacity: 1;
+    translate: 0 0;
+  }
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -437,6 +456,12 @@ body::after {
   .glint-run,
   .meteor {
     animation: none !important;
+  }
+  /* phones get static, fully visible content instead of scroll reveals */
+  html.motion [data-reveal] {
+    opacity: 1;
+    translate: none;
+    transition: none;
   }
 }
 
